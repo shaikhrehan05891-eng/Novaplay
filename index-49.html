@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>NovaPlay — Demo Game</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--panel2:#202020;--gold:#d9b45b;--gold2:#f4d88b;--muted:#aaa;--red:#f15c62;--green:#21b878;--violet:#a65be8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f4ec;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#101010;border-bottom:1px solid #34302a;padding:15px 17px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:900;letter-spacing:1.5px;color:var(--gold2);font-size:21px}.brand small{display:block;color:#aaa;font-size:9px;letter-spacing:3px;font-weight:600}
+.pill{border:1px solid #4c4028;border-radius:30px;padding:7px 11px;color:var(--gold2);font-size:12px}
+main{max-width:760px;margin:auto;padding:16px 14px 90px}.notice{background:#211d13;border:1px solid #69542c;color:#ead9a9;padding:11px 13px;border-radius:12px;font-size:12px;line-height:1.5;margin-bottom:14px}
+.balance{background:linear-gradient(135deg,#282114,#151515 65%);border:1px solid #69542c;border-radius:18px;padding:18px;display:flex;justify-content:space-between;align-items:center}
+.muted{color:var(--muted);font-size:12px}.amount{font-size:28px;font-weight:800;color:var(--gold2);margin-top:3px}.tag{font-size:11px;color:#d7c28c}
+.tabs{display:flex;gap:8px;margin:16px 0}.tab{flex:1;background:#1a1a1a;color:#bbb;border:1px solid #333;border-radius:11px;padding:11px 5px;font-weight:700}.tab.active{background:var(--gold);color:#17120a;border-color:var(--gold)}
+.card{background:var(--panel);border:1px solid #303030;border-radius:17px;padding:16px;margin:13px 0}
+.card h2{font-size:16px;margin:0 0 13px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.periods{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.period{padding:11px 3px;background:#222;border:1px solid #383838;color:#ddd;border-radius:10px;font-weight:700}.period.active{border-color:var(--gold);color:var(--gold2);background:#302819}
+.timer{background:linear-gradient(110deg,#382719,#1a1712);border:1px solid #765b2c;border-radius:13px;padding:13px;display:flex;justify-content:space-between;align-items:center;margin:14px 0}.timer strong{font-size:24px;color:var(--gold2);font-variant-numeric:tabular-nums}
+.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.color{padding:12px 4px;border:0;border-radius:10px;color:white;font-weight:800}.green{background:var(--green)}.red{background:var(--red)}.violet{background:var(--violet)}
+.numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:13px}.num{aspect-ratio:1;border-radius:50%;border:3px solid #393939;background:radial-gradient(circle at 35% 25%,#444,#151515 70%);color:white;font-size:25px;font-weight:900}.num.selected{outline:3px solid var(--gold);outline-offset:2px}.num[data-n="0"],.num[data-n="5"]{color:#c276ef}.num[data-n="1"],.num[data-n="3"],.num[data-n="7"],.num[data-n="9"]{color:#39d294}.num[data-n="2"],.num[data-n="4"],.num[data-n="6"],.num[data-n="8"]{color:#ff686e}
+button{cursor:pointer}.action{width:100%;margin-top:14px;background:var(--gold);color:#17120a;border:0;border-radius:11px;padding:13px;font-weight:900;font-size:15px}.action:disabled{opacity:.45;cursor:not-allowed}
+.history{width:100%;border-collapse:collapse;font-size:13px}.history th{text-align:left;color:var(--gold2);padding:10px 5px;border-bottom:1px solid #444}.history td{padding:11px 5px;border-bottom:1px solid #292929}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.wallet-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.secondary{background:#242424;color:#eee;border:1px solid #454545;padding:12px;border-radius:10px;font-weight:700}
+.hidden{display:none}.footer{text-align:center;color:#777;font-size:11px;margin-top:24px;line-height:1.6}
+input{width:100%;padding:12px;background:#101010;border:1px solid #444;border-radius:10px;color:white;margin:8px 0}
+@media(min-width:600px){main{padding-top:24px}.numbers{gap:14px}.num{font-size:30px}}
+</style>
+</head>
+<body>
+<header><div class="brand">✦ NOVAPLAY<small>SKILL & NUMBER DEMO</small></div><span class="pill">DEMO MODE</span></header>
+<main>
+<div class="notice"><b>Demo only:</b> This is a free number game for practice. No deposits, withdrawals, cash prizes, or real-money betting. Points have no cash value.</div>
+<div class="balance"><div><div class="muted">VIRTUAL POINTS</div><div class="amount" id="points">1000</div><div class="tag">Free practice credits · no monetary value</div></div><span style="font-size:30px">✦</span></div>
+<nav class="tabs">
+<button class="tab active" data-tab="play">Play</button><button class="tab" data-tab="history">History</button><button class="tab" data-tab="wallet">Points</button>
+</nav>
+<section id="play">
+<div class="card">
+<div class="row"><h2>Number Challenge</h2><span class="pill">Practice round</span></div>
+<div class="periods"><button class="period active" data-seconds="30">30 Sec</button><button class="period" data-seconds="60">1 Min</button><button class="period" data-seconds="180">3 Min</button><button class="period" data-seconds="300">5 Min</button></div>
+<div class="timer"><div><div class="muted">NEXT DEMO ROUND</div><div class="tag" id="round">Round 0001</div></div><strong id="timer">00:30</strong></div>
+<h2>Choose a colour</h2>
+<div class="colors"><button class="color green" data-colour="Green">Green</button><button class="color violet" data-colour="Violet">Violet</button><button class="color red" data-colour="Red">Red</button></div>
+<h2 style="margin-top:18px">Or choose a number</h2>
+<div class="numbers" id="numbers"></div>
+<button class="action" id="playBtn">Play free practice round</button>
+<p class="muted" id="message" aria-live="polite">Choose a colour or number. One free round at a time.</p>
+</div>
+</section>
+<section id="history" class="hidden"><div class="card"><h2>Recent demo rounds</h2><table class="history"><thead><tr><th>Round</th><th>Number</th><th>Colour</th><th>Result</th></tr></thead><tbody id="historyRows"><tr><td colspan="4" class="muted">No rounds played yet.</td></tr></tbody></table></div></section>
+<section id="wallet" class="hidden"><div class="card"><h2>Practice points</h2><div class="amount" id="walletPoints">1000</div><p class="muted">Points are provided for demonstration only. They cannot be purchased, transferred, redeemed, or withdrawn.</p><div class="wallet-actions"><button class="secondary" id="daily">Collect free +100</button><button class="secondary" id="reset">Reset demo points</button></div><p class="muted" id="walletMsg"></p></div></section>
+<div class="footer">NovaPlay demo · Results are generated locally for practice and are not predictions of real events.</div>
+</main>
+<script>
+const $=s=>document.querySelector(s);let points=1000,choice=null,seconds=30,remaining=30,round=1,history=[],busy=false,claimed=false;
+const nums=$('#numbers');for(let i=0;i<10;i++){let b=document.createElement('button');b.className='num';b.textContent=i;b.dataset.n=i;b.onclick=()=>{document.querySelectorAll('.num').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');choice={type:'number',value:i};$('#message').textContent='Number '+i+' selected.'};nums.appendChild(b)}
+document.querySelectorAll('.color').forEach(b=>b.onclick=()=>{document.querySelectorAll('.color').forEach(x=>x.style.outline='');b.style.outline='3px solid #f4d88b';choice={type:'colour',value:b.dataset.colour};document.querySelectorAll('.num').forEach(x=>x.classList.remove('selected'));$('#message').textContent=b.dataset.colour+' selected.'});
+document.querySelectorAll('.period').forEach(b=>b.onclick=()=>{document.querySelectorAll('.period').forEach(x=>x.classList.remove('active'));b.classList.add('active');seconds=+b.dataset.seconds;remaining=seconds;showTimer()});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');['play','history','wallet'].forEach(id=>$('#'+id).classList.toggle('hidden',id!==b.dataset.tab))});
+function showTimer(){let m=String(Math.floor(remaining/60)).padStart(2,'0'),s=String(remaining%60).padStart(2,'0');$('#timer').textContent=m+':'+s;$('#round').textContent='Round '+String(round).padStart(4,'0')}
+setInterval(()=>{if(remaining>0)remaining--;else remaining=seconds;showTimer()},1000);
+function colour(n){return n===0||n===5?'Violet':n%2?'Green':'Red'}
+function render(){ $('#points').textContent=points;$('#walletPoints').textContent=points;let body=$('#historyRows');body.innerHTML='';if(!history.length){body.innerHTML='<tr><td colspan="4" class="muted">No rounds played yet.</td></tr>';return}history.slice().reverse().forEach(h=>{let tr=document.createElement('tr');tr.innerHTML=`<td>${h.round}</td><td><b>${h.number}</b></td><td>${h.colour}</td><td>${h.result}</td>`;body.appendChild(tr)})}
+$('#playBtn').onclick=()=>{if(busy)return;if(!choice){$('#message').textContent='Please choose a colour or number first.';return}busy=true;$('#playBtn').disabled=true;$('#message').textContent='Generating a practice result…';setTimeout(()=>{let n=Math.floor(Math.random()*10),c=colour(n),win=choice.type==='number'?choice.value===n:choice.value===c;if(win)points+=20;history.push({round:String(round).padStart(4,'0'),number:n,colour:c,result:win?'Matched · +20 points':'Not matched'});$('#message').textContent=`Demo result: ${n} · ${c}. ${win?'You matched it! +20 points.':'No match this round. Try another free round.'}`;round++;choice=null;document.querySelectorAll('.num').forEach(x=>x.classList.remove('selected'));document.querySelectorAll('.color').forEach(x=>x.style.outline='');remaining=seconds;busy=false;$('#playBtn').disabled=false;render();showTimer()},900)};
+$('#daily').onclick=()=>{if(claimed){$('#walletMsg').textContent='Free points already collected in this session.';return}points+=100;claimed=true;$('#walletMsg').textContent='100 free practice points added.';render()};
+$('#reset').onclick=()=>{points=1000;claimed=false;$('#walletMsg').textContent='Demo points reset to 1000.';render()};render();showTimer();
+</script>
+</body></html>
